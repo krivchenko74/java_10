@@ -41,9 +41,16 @@ public class MessagingRabbitmqApplicationTest {
 	@Test
 	public void test() throws Exception {
 		try {
-			rabbitTemplate.convertAndSend(MessagingRabbitmqApplication.queueName,
-					"Hello from RabbitMQ!");
-			receiver.getLatch().await(10000, TimeUnit.MILLISECONDS);
+            rabbitTemplate.convertAndSend(
+                    MessagingRabbitmqApplication.EXCHANGE_NAME,
+                    "",
+                    "Hello from RabbitMQ!"
+            );
+
+            receiver.getLatch().await(
+                    10,
+                    TimeUnit.SECONDS
+            );
 		}
 		catch (AmqpConnectException e) {
 			// ignore - rabbit is not running
