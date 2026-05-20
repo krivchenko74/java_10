@@ -46,11 +46,6 @@ public class MessagingRabbitmqApplicationTest {
                     "",
                     "Hello from RabbitMQ!"
             );
-
-            receiver.getLatch().await(
-                    10,
-                    TimeUnit.SECONDS
-            );
 		}
 		catch (AmqpConnectException e) {
 			// ignore - rabbit is not running
